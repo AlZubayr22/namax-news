@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namax News — the world in under two minutes</title>
+<meta name="description" content="Namax News is a daily world-news edition: the ten stories that mattered in the last 24 hours, checked and cut into one short video, every evening.">
+<meta name="theme-color" content="#0A0A0F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Namax News — the world in under two minutes">
+<meta property="og:description" content="The ten stories that mattered in the last 24 hours, checked and cut into one short video. Every evening.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 28 9v14L16 30 4 23V9z' fill='%23E11D3C'/%3E%3Cpath d='M11 22V10h2.6l4.9 7.4V10H21v12h-2.6l-4.9-7.4V22z' fill='%230A0A0F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A0A0F;
+    --ink-2:#101017;
+    --ink-3:#15151E;
+    --line:rgba(255,255,255,.09);
+    --line-2:rgba(255,255,255,.16);
+    --text:#F3F3F6;
+    --muted:#9A9AA8;
+    --crimson:#E11D3C;
+    --crimson-2:#FF3355;
+    --crimson-soft:rgba(225,29,60,.13);
+    --serif:"Hedvig Letters Serif",Georgia,"Times New Roman",serif;
+    --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --r:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--ink);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img,svg{max-width:100%}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--crimson);color:#fff;padding:10px 16px;z-index:99}
+  .skip:focus{left:8px;top:8px}
+  :focus-visible{outline:2px solid var(--crimson-2);outline-offset:3px;border-radius:6px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(10,10,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:14px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
+  .brand .mark{width:26px;height:26px;flex:0 0 26px}
+  .nav{margin-left:auto;display:none;gap:26px;font-size:14px;color:var(--muted)}
+  .nav a:hover{color:var(--text)}
+  .head-cta{display:none}
+  .burger{margin-left:auto;background:none;border:1px solid var(--line-2);color:var(--text);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .drawer{display:none;border-top:1px solid var(--line);background:var(--ink-2)}
+  .drawer.open{display:block}
+  .drawer a{display:block;padding:14px 20px;border-bottom:1px solid var(--line);font-size:15px}
+  @media(min-width:820px){
+    .nav,.head-cta{display:flex}
+    .burger,.drawer{display:none!important}
+  }
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:13px 22px;font-size:15px;font-weight:600;border:1px solid transparent;transition:transform .15s ease,background .15s ease,border-color .15s ease;white-space:nowrap}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-red{background:var(--crimson);color:#fff}
+  .btn-red:hover{background:var(--crimson-2)}
+  .btn-ghost{border-color:var(--line-2);color:var(--text);background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{border-color:var(--text)}
+  .btn-sm{padding:9px 16px;font-size:13px}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:64px 0 48px;border-bottom:1px solid var(--line)}
+  .hero:before{content:"";position:absolute;inset:-30% -10% auto -10%;height:520px;background:radial-gradient(60% 60% at 20% 0%,rgba(225,29,60,.20),transparent 70%),radial-gradient(50% 50% at 90% 10%,rgba(225,29,60,.10),transparent 70%);pointer-events:none}
+  .hero .wrap{position:relative}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--crimson);box-shadow:0 0 0 4px var(--crimson-soft)}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,7.6vw,62px);line-height:1.05;letter-spacing:-.02em;margin:0 0 20px;max-width:19ch}
+  h1 em{font-style:normal;color:var(--crimson-2)}
+  .lede{font-size:clamp(16px,3.6vw,19px);color:#C9C9D4;max-width:56ch;margin:0 0 30px}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:44px}
+  .stat{background:var(--ink-2);padding:18px 16px}
+  .stat b{display:block;font-family:var(--serif);font-size:22px;font-weight:400;line-height:1.2}
+  .stat span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  @media(min-width:820px){
+    .hero{padding:88px 0 64px}
+    .stats{grid-template-columns:repeat(4,1fr)}
+  }
+
+  /* sections */
+  section{padding:60px 0;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--crimson-2);margin:0 0 12px;font-weight:600}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,5.4vw,40px);line-height:1.12;letter-spacing:-.015em;margin:0 0 14px;max-width:24ch}
+  .sub{color:var(--muted);max-width:58ch;margin:0 0 34px}
+  .grid3{display:grid;gap:16px}
+  @media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+  .card h3{margin:14px 0 8px;font-size:17px;font-weight:600}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .num{width:30px;height:30px;border-radius:9px;background:var(--crimson-soft);color:var(--crimson-2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+
+  /* latest edition */
+  .edition{display:grid;gap:18px;background:linear-gradient(180deg,rgba(225,29,60,.10),rgba(225,29,60,0) 60%),var(--ink-2);border:1px solid var(--line-2);border-radius:22px;padding:26px}
+  .edition-title{font-size:clamp(24px,5vw,34px);max-width:20ch}
+  .chip{display:inline-block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--crimson);border-radius:999px;padding:5px 12px;margin-bottom:16px}
+  .edition-side{border-top:1px solid var(--line);padding-top:18px}
+  .side-label{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+  .ticks{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .ticks li{position:relative;padding-left:24px;font-size:14.5px;color:#D5D5DE}
+  .ticks li:before{content:"";position:absolute;left:0;top:7px;width:12px;height:7px;border-left:2px solid var(--crimson-2);border-bottom:2px solid var(--crimson-2);transform:rotate(-45deg)}
+  @media(min-width:820px){.edition{grid-template-columns:1.55fr 1fr;gap:34px;padding:34px}.edition-side{border-top:0;border-left:1px solid var(--line);padding:0 0 0 30px}}
+
+  /* plans */
+  .plans{display:grid;gap:16px}
+  .plan{position:relative;display:flex;flex-direction:column;background:var(--ink-2);border:1px solid var(--line);border-radius:20px;padding:24px}
+  .plan h3{margin:0 0 6px;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .plan-featured{border-color:rgba(225,29,60,.55);background:linear-gradient(180deg,rgba(225,29,60,.09),rgba(225,29,60,0) 45%),var(--ink-3);box-shadow:0 18px 50px -30px rgba(225,29,60,.8)}
+  .badge{position:absolute;top:-11px;left:24px;background:var(--crimson);color:#fff;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+  .price{margin:6px 0 4px;display:flex;align-items:baseline;gap:6px}
+  .price span{font-family:var(--serif);font-size:38px;line-height:1;letter-spacing:-.02em}
+  .price small{color:var(--muted);font-size:14px}
+  .plan-note{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .plan .ticks{margin-bottom:22px}
+  .plan-btn{margin-top:auto;width:100%}
+  .fineprint{margin:18px 0 0;font-size:13px;color:var(--muted);max-width:70ch}
+  @media(min-width:860px){.plans{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+
+  /* about */
+  .about-grid{display:grid;gap:20px}
+  .about-grid p{color:#C9C9D4;margin:0 0 14px;max-width:60ch}
+  .link{color:var(--crimson-2);text-decoration:underline;text-underline-offset:3px}
+  .quote{display:flex;align-items:center}
+  .quote p{font-family:var(--serif);font-size:19px;line-height:1.45;color:var(--text);margin:0}
+  @media(min-width:820px){.about-grid{grid-template-columns:1.4fr 1fr;gap:36px;align-items:start}}
+
+  /* faq */
+  .faq{border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font-size:16px;font-weight:500;position:relative}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:after{content:"+";position:absolute;right:4px;top:14px;font-size:22px;color:var(--crimson-2);font-weight:400}
+  .faq details[open] summary:after{content:"\2212"}
+  .faq p{margin:0 0 18px;color:var(--muted);max-width:70ch}
+
+  /* footer */
+  footer{background:var(--ink-2);border-top:1px solid var(--line);padding:40px 0 44px}
+  .foot{display:grid;gap:22px}
+  .foot-brand{display:flex;gap:12px;align-items:flex-start}
+  .foot-brand .mark{width:28px;height:28px;flex:0 0 28px;margin-top:2px}
+  .foot-brand strong{font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+  .foot-brand p{margin:6px 0 0;color:var(--muted);font-size:14px;max-width:34ch}
+  .foot-links{display:flex;flex-wrap:wrap;gap:20px;font-size:14px;color:var(--muted)}
+  .foot-links a:hover{color:var(--text)}
+  .copyright{color:#6E6E7E;font-size:12.5px;margin:0}
+  @media(min-width:820px){.foot{grid-template-columns:1.4fr 1fr auto;align-items:center}.copyright{text-align:right}}
+
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Namax News home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 9v14L16 30 4 23V9z" fill="#E11D3C"/><path d="M11 22V10h2.6l4.9 7.4V10H21v12h-2.6l-4.9-7.4V22z" fill="#0A0A0F"/></svg>
+      <span>Namax News</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#edition">Latest edition</a>
+      <a href="#packages">Packages</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-red btn-sm head-cta" href="https://www.tiktok.com/@namax.news" target="_blank" rel="noopener">Watch</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer">Menu</button>
+  </div>
+  <div class="drawer" id="drawer">
+    <a href="#edition">Latest edition</a>
+    <a href="#packages">Packages</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://www.tiktok.com/@namax.news" target="_blank" rel="noopener">Watch on TikTok</a>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Daily world news</p>
+      <h1>The ten stories that mattered in the last 24 hours.</h1>
+      <p class="lede">One short edition a day. The biggest stories on earth, checked before they air and cut to the point. No panel, no pundits, no filler.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="https://www.tiktok.com/@namax.news" target="_blank" rel="noopener">Watch today's edition</a>
+        <a class="btn btn-ghost" href="#packages">See the packages</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>10</b><span>stories a day</span></div>
+        <div class="stat"><b>24h</b><span>news window</span></div>
+        <div class="stat"><b>&lt;2 min</b><span>per edition</span></div>
+        <div class="stat"><b>Daily</b><span>every evening</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="format">
+    <div class="wrap">
+      <p class="eyebrow">What you're watching</p>
+      <h2>Ten stories. No hour-long panel.</h2>
+      <p class="sub">An edition is the news, not a conversation about the news. Each story gets a map, a headline, the number that matters and what happens next.</p>
+      <div class="grid3">
+        <article class="card">
+          <div class="num">01</div>
+          <h3>The ten that mattered</h3>
+          <p>Not the ten most covered. The ten that actually moved: wars, elections, courts, borders, markets, disasters.</p>
+        </article>
+        <article class="card">
+          <div class="num">02</div>
+          <h3>Checked before it airs</h3>
+          <p>Every story is verified against primary reporting before the edition goes out. If a number isn't confirmed, we say so or leave it out.</p>
+        </article>
+        <article class="card">
+          <div class="num">03</div>
+          <h3>Cut to the point</h3>
+          <p>Under two minutes, start to finish. If a story needs more than that, it gets a deep dive of its own.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="edition">
+    <div class="wrap">
+      <p class="eyebrow">Latest edition</p>
+      <div class="edition">
+        <div class="edition-main">
+          <span class="chip" id="today">Today</span>
+          <h2 class="edition-title">The last 24 hours in world news</h2>
+          <p class="sub" style="margin-bottom:22px">A new edition goes up every evening, Toronto time. The newest one plays on TikTok.</p>
+          <div class="ctas">
+            <a class="btn btn-red" href="https://www.tiktok.com/@namax.news" target="_blank" rel="noopener">Watch on TikTok</a>
+            <a class="btn btn-ghost" href="#packages">Get the archive</a>
+          </div>
+        </div>
+        <aside class="edition-side">
+          <p class="side-label">In every edition</p>
+          <ul class="ticks">
+            <li>The ten stories that mattered most</li>
+            <li>The 24 hours up to publication</li>
+            <li>Maps, numbers, what happens next</li>
+            <li>No repeats from the day before</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages">
+    <div class="wrap">
+      <p class="eyebrow">Packages</p>
+      <h2>Watch free. Go deeper when you want to.</h2>
+      <p class="sub">The daily edition stays free. Paid plans add the archive, the written brief and the details behind each story.</p>
+      <div class="plans">
+        <article class="plan">
+          <h3>Free</h3>
+          <p class="price"><span>$0</span><small>forever</small></p>
+          <p class="plan-note">Everything that goes public.</p>
+          <ul class="ticks">
+            <li>The daily edition on TikTok</li>
+            <li>All ten stories, every day</li>
+            <li>Public archive</li>
+            <li>No account needed</li>
+          </ul>
+          <a class="btn btn-ghost plan-btn" href="https://www.tiktok.com/@namax.news" target="_blank" rel="noopener">Watch free</a>
+        </article>
+        <article class="plan plan-featured">
+          <span class="badge">Most useful</span>
+          <h3>Namax+</h3>
+          <p class="price"><span>$4.99</span><small>/ month</small></p>
+          <p class="plan-note">For people who want the whole picture.</p>
+          <ul class="ticks">
+            <li>Everything in Free</li>
+            <li>Full archive, from day one</li>
+            <li>The written brief for every edition</li>
+            <li>Each edition a day early</li>
+            <li>Weekly recap in your inbox</li>
+          </ul>
+          <a class="btn btn-red plan-btn" href="mailto:hello@namaxmarketing.com?subject=Namax%2B%20early%20access&body=I%20want%20early%20access%20to%20Namax%2B.">Join the waitlist</a>
+        </article>
+        <article class="plan">
+          <h3>Namax Pro</h3>
+          <p class="price"><span>$9.99</span><small>/ month</small></p>
+          <p class="plan-note">For analysts, desks and obsessives.</p>
+          <ul class="ticks">
+            <li>Everything in Namax+</li>
+            <li>Breaking-story alerts</li>
+            <li>A monthly deep dive on one story</li>
+            <li>Source list behind every claim</li>
+            <li>Ask-the-editor line</li>
+          </ul>
+          <a class="btn btn-ghost plan-btn" href="mailto:hello@namaxmarketing.com?subject=Namax%20Pro%20early%20access&body=I%20want%20early%20access%20to%20Namax%20Pro.">Join the waitlist</a>
+        </article>
+      </div>
+      <p class="fineprint">Launch pricing, shown in US dollars. Paid plans are not billing yet: join the list and you'll get one email the day they open. No card needed today.</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h2>A daily edition, not a newsroom.</h2>
+      <div class="about-grid">
+        <div>
+          <p>Namax News is a daily world-news video channel. Every evening it takes the ten stories that mattered most in the previous twenty-four hours, checks them, and cuts them into one short edition: a map, a headline, the number that matters.</p>
+          <p>It started in November 2026 and has published every day since. It is part of <a class="link" href="https://namaxmarketing.com" target="_blank" rel="noopener">Namax</a>.</p>
+          <p>Written and produced by Azzam Gadlkarim.</p>
+        </div>
+        <div class="card quote">
+          <p>&ldquo;If it didn't happen in the last 24 hours, it isn't in the edition. If we can't confirm it, it isn't in the edition either.&rdquo;</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2>The short answers.</h2>
+      <div class="faq">
+        <details><summary>How long is an edition?</summary><p>Usually between 90 seconds and two minutes. Ten stories, no padding.</p></details>
+        <details><summary>When does a new edition go up?</summary><p>Every evening, Toronto time. The window is the 24 hours up to publication.</p></details>
+        <details><summary>Where can I watch?</summary><p>TikTok today, with more platforms being added.</p></details>
+        <details><summary>Is it really free?</summary><p>Yes. The daily edition is free. Paid plans add the archive, the written brief and the detail behind each story.</p></details>
+        <details><summary>Can I get the stories in writing?</summary><p>That's the written brief, part of Namax+. Join the waitlist and you'll get it the day it opens.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 9v14L16 30 4 23V9z" fill="#E11D3C"/><path d="M11 22V10h2.6l4.9 7.4V10H21v12h-2.6l-4.9-7.4V22z" fill="#0A0A0F"/></svg>
+      <div>
+        <strong>Namax News</strong>
+        <p>Ten stories. Twenty-four hours. One short edition.</p>
+      </div>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="https://www.tiktok.com/@namax.news" target="_blank" rel="noopener">TikTok</a>
+      <a href="mailto:hello@namaxmarketing.com">Contact</a>
+      <a href="#packages">Packages</a>
+      <a href="#about">About</a>
+    </nav>
+    <p class="copyright">&copy; <span id="year">2026</span> Namax News &middot; Part of Namax</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var b=document.getElementById('burger'),d=document.getElementById('drawer');
+    if(b&&d){b.addEventListener('click',function(){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+      d.addEventListener('click',function(e){if(e.target.tagName==='A'){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});}
+    var y=document.getElementById('year');if(y){y.textContent=new Date().getFullYear();}
+    var t=document.getElementById('today');
+    if(t){try{t.textContent=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'America/Toronto'}).format(new Date())+' edition';}catch(e){t.textContent='Latest edition';}}
+  })();
+</script>
+</body>
+</html>
